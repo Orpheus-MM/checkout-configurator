@@ -1,0 +1,345 @@
+{
+  "components": [
+    {
+      "id": "payment-button",
+      "name": "Payment Button",
+      "description": "Primary call-to-action button for completing purchase",
+      "category": "action",
+      "icon": "utility:checkout",
+      "defaultConfig": {
+        "label": "Complete Purchase",
+        "variant": "brand",
+        "size": "medium",
+        "fullWidth": true,
+        "backgroundColor": "#0176D3",
+        "textColor": "#FFFFFF",
+        "borderRadius": "4px"
+      },
+      "configSchema": [
+        {
+          "name": "label",
+          "label": "Button Text",
+          "type": "text",
+          "required": true,
+          "placeholder": "Complete Purchase"
+        },
+        {
+          "name": "variant",
+          "label": "Style Variant",
+          "type": "select",
+          "options": [
+            { "value": "brand", "label": "Brand (Primary)" },
+            { "value": "neutral", "label": "Neutral (Secondary)" },
+            { "value": "destructive", "label": "Destructive" }
+          ]
+        },
+        {
+          "name": "size",
+          "label": "Button Size",
+          "type": "select",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "label": "Full Width",
+          "type": "toggle",
+          "description": "Button spans full container width"
+        },
+        {
+          "name": "backgroundColor",
+          "label": "Background Color",
+          "type": "color",
+          "description": "Custom background color (overrides variant)"
+        },
+        {
+          "name": "textColor",
+          "label": "Text Color",
+          "type": "color"
+        },
+        {
+          "name": "borderRadius",
+          "label": "Border Radius",
+          "type": "text",
+          "placeholder": "4px"
+        }
+      ]
+    },
+    {
+      "id": "email-capture",
+      "name": "Email Capture",
+      "description": "Input field for collecting customer email address",
+      "category": "form",
+      "icon": "utility:email",
+      "defaultConfig": {
+        "label": "Email Address",
+        "placeholder": "you@example.com",
+        "required": true,
+        "helpText": "We'll send your receipt to this address",
+        "showIcon": true
+      },
+      "configSchema": [
+        {
+          "name": "label",
+          "label": "Field Label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "placeholder",
+          "label": "Placeholder Text",
+          "type": "text"
+        },
+        {
+          "name": "required",
+          "label": "Required Field",
+          "type": "toggle"
+        },
+        {
+          "name": "helpText",
+          "label": "Help Text",
+          "type": "text",
+          "description": "Additional guidance shown below the field"
+        },
+        {
+          "name": "showIcon",
+          "label": "Show Email Icon",
+          "type": "toggle"
+        }
+      ]
+    },
+    {
+      "id": "order-summary",
+      "name": "Order Summary",
+      "description": "Itemized list of products, quantities, and pricing",
+      "category": "content",
+      "icon": "utility:list",
+      "defaultConfig": {
+        "title": "Order Summary",
+        "showThumbnails": true,
+        "showQuantity": true,
+        "maxItemsVisible": 5,
+        "backgroundColor": "#F3F3F3",
+        "showSubtotal": true,
+        "showTax": true,
+        "showShipping": true
+      },
+      "configSchema": [
+        {
+          "name": "title",
+          "label": "Section Title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "showThumbnails",
+          "label": "Show Product Images",
+          "type": "toggle"
+        },
+        {
+          "name": "showQuantity",
+          "label": "Show Quantity",
+          "type": "toggle"
+        },
+        {
+          "name": "maxItemsVisible",
+          "label": "Max Items Visible",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "description": "Show scrollbar if more items"
+        },
+        {
+          "name": "backgroundColor",
+          "label": "Background Color",
+          "type": "color"
+        },
+        {
+          "name": "showSubtotal",
+          "label": "Show Subtotal",
+          "type": "toggle"
+        },
+        {
+          "name": "showTax",
+          "label": "Show Tax",
+          "type": "toggle"
+        },
+        {
+          "name": "showShipping",
+          "label": "Show Shipping",
+          "type": "toggle"
+        }
+      ]
+    },
+    {
+      "id": "trust-badges",
+      "name": "Trust Badges",
+      "description": "Security and payment icons to build customer confidence",
+      "category": "social-proof",
+      "icon": "utility:shield",
+      "defaultConfig": {
+        "badges": ["secure-checkout", "money-back", "verified"],
+        "layout": "horizontal",
+        "size": "medium",
+        "showLabels": true
+      },
+      "configSchema": [
+        {
+          "name": "badges",
+          "label": "Selected Badges",
+          "type": "multiselect",
+          "options": [
+            { "value": "secure-checkout", "label": "Secure Checkout" },
+            { "value": "money-back", "label": "Money Back Guarantee" },
+            { "value": "verified", "label": "Verified Seller" },
+            { "value": "ssl", "label": "SSL Encrypted" },
+            { "value": "payment-methods", "label": "Payment Methods" }
+          ]
+        },
+        {
+          "name": "layout",
+          "label": "Layout",
+          "type": "select",
+          "options": [
+            { "value": "horizontal", "label": "Horizontal" },
+            { "value": "vertical", "label": "Vertical" },
+            { "value": "grid", "label": "Grid" }
+          ]
+        },
+        {
+          "name": "size",
+          "label": "Badge Size",
+          "type": "select",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ]
+        },
+        {
+          "name": "showLabels",
+          "label": "Show Badge Labels",
+          "type": "toggle"
+        }
+      ]
+    },
+    {
+      "id": "upsell-cross-sell",
+      "name": "Upsell / Cross-sell",
+      "description": "Recommend additional products to increase order value",
+      "category": "conversion",
+      "icon": "utility:add",
+      "defaultConfig": {
+        "title": "You might also like",
+        "maxProducts": 3,
+        "layout": "carousel",
+        "showPrices": true,
+        "showAddToCart": true,
+        "displayStyle": "compact"
+      },
+      "configSchema": [
+        {
+          "name": "title",
+          "label": "Section Title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "maxProducts",
+          "label": "Max Products Shown",
+          "type": "number",
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "layout",
+          "label": "Layout Style",
+          "type": "select",
+          "options": [
+            { "value": "carousel", "label": "Carousel" },
+            { "value": "grid", "label": "Grid" },
+            { "value": "list", "label": "List" }
+          ]
+        },
+        {
+          "name": "showPrices",
+          "label": "Show Prices",
+          "type": "toggle"
+        },
+        {
+          "name": "showAddToCart",
+          "label": "Show Add to Cart Buttons",
+          "type": "toggle"
+        },
+        {
+          "name": "displayStyle",
+          "label": "Display Style",
+          "type": "select",
+          "options": [
+            { "value": "compact", "label": "Compact" },
+            { "value": "detailed", "label": "Detailed" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progress-indicator",
+      "name": "Progress Indicator",
+      "description": "Step-by-step checkout progress visualization",
+      "category": "navigation",
+      "icon": "utility:steps",
+      "defaultConfig": {
+        "steps": [
+          { "label": "Cart", "completed": true },
+          { "label": "Information", "completed": true },
+          { "label": "Payment", "completed": false },
+          { "label": "Confirmation", "completed": false }
+        ],
+        "currentStep": 2,
+        "style": "path",
+        "showLabels": true,
+        "showNumbers": true
+      },
+      "configSchema": [
+        {
+          "name": "stepCount",
+          "label": "Number of Steps",
+          "type": "number",
+          "min": 2,
+          "max": 7,
+          "description": "Total checkout steps"
+        },
+        {
+          "name": "currentStep",
+          "label": "Current Step (Preview)",
+          "type": "number",
+          "min": 0,
+          "description": "Which step to highlight in preview"
+        },
+        {
+          "name": "style",
+          "label": "Indicator Style",
+          "type": "select",
+          "options": [
+            { "value": "path", "label": "Path (Connected)" },
+            { "value": "dots", "label": "Dots" },
+            { "value": "base", "label": "Base (Minimal)" }
+          ]
+        },
+        {
+          "name": "showLabels",
+          "label": "Show Step Labels",
+          "type": "toggle"
+        },
+        {
+          "name": "showNumbers",
+          "label": "Show Step Numbers",
+          "type": "toggle"
+        }
+      ]
+    }
+  ]
+}
