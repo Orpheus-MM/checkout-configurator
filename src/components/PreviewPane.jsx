@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { tokens } from '../design-tokens';
 
 function PreviewPane({ component, config }) {
   const [viewport, setViewport] = useState('desktop');
@@ -56,15 +57,29 @@ function PreviewPane({ component, config }) {
       destructive: 'slds-button_destructive'
     };
 
-    const customStyle = {};
-    if (config.backgroundColor && config.variant === 'brand') {
+    const customStyle = {
+      fontFamily: tokens.typography.fontFamily.base,
+      fontWeight: tokens.typography.fontWeight.medium,
+      boxShadow: tokens.shadows.small,
+    };
+
+    // Use design tokens for colors unless overridden by config
+    if (config.backgroundColor) {
       customStyle.backgroundColor = config.backgroundColor;
+    } else if (config.variant === 'brand') {
+      customStyle.backgroundColor = tokens.colors.primary;
     }
+
     if (config.textColor) {
       customStyle.color = config.textColor;
+    } else {
+      customStyle.color = tokens.colors.text.inverse;
     }
+
     if (config.borderRadius) {
       customStyle.borderRadius = config.borderRadius;
+    } else {
+      customStyle.borderRadius = tokens.borderRadius.medium;
     }
 
     return (
@@ -72,7 +87,8 @@ function PreviewPane({ component, config }) {
         className={`slds-button ${variantClasses[config.variant]} ${sizeClasses[config.size]}`}
         style={{
           ...customStyle,
-          width: config.fullWidth ? '100%' : 'auto'
+          width: config.fullWidth ? '100%' : 'auto',
+          padding: `${tokens.spacing.small} ${tokens.spacing.large}`,
         }}
         type="button"
       >
@@ -84,7 +100,15 @@ function PreviewPane({ component, config }) {
   const renderEmailCapture = (config) => {
     return (
       <div className="slds-form-element">
-        <label className="slds-form-element__label" htmlFor="email-preview">
+        <label
+          className="slds-form-element__label"
+          htmlFor="email-preview"
+          style={{
+            color: tokens.colors.text.primary,
+            fontSize: tokens.typography.fontSize.medium,
+            fontWeight: tokens.typography.fontWeight.medium,
+          }}
+        >
           {config.required && <abbr className="slds-required" title="required">*</abbr>}
           {config.label}
         </label>
@@ -94,10 +118,25 @@ function PreviewPane({ component, config }) {
             id="email-preview"
             className="slds-input"
             placeholder={config.placeholder}
+            style={{
+              borderColor: tokens.colors.border.default,
+              borderRadius: tokens.borderRadius.medium,
+              padding: tokens.spacing.small,
+              fontSize: tokens.typography.fontSize.medium,
+            }}
           />
         </div>
         {config.helpText && (
-          <div className="slds-form-element__help">{config.helpText}</div>
+          <div
+            className="slds-form-element__help"
+            style={{
+              color: tokens.colors.text.secondary,
+              fontSize: tokens.typography.fontSize.small,
+              marginTop: tokens.spacing.xxSmall,
+            }}
+          >
+            {config.helpText}
+          </div>
         )}
       </div>
     );
@@ -119,10 +158,24 @@ function PreviewPane({ component, config }) {
     return (
       <div
         className="slds-card"
-        style={{ backgroundColor: config.backgroundColor }}
+        style={{
+          backgroundColor: config.backgroundColor || tokens.checkout.orderSummary.backgroundColor,
+          borderColor: tokens.checkout.orderSummary.borderColor,
+          borderRadius: tokens.borderRadius.medium,
+          boxShadow: tokens.shadows.card,
+        }}
       >
-        <div className="slds-card__header">
-          <h3 className="slds-text-heading_small">{config.title}</h3>
+        <div className="slds-card__header" style={{ padding: tokens.spacing.medium }}>
+          <h3
+            className="slds-text-heading_small"
+            style={{
+              fontSize: tokens.typography.fontSize.heading.small,
+              fontWeight: tokens.typography.fontWeight.bold,
+              color: tokens.colors.text.primary,
+            }}
+          >
+            {config.title}
+          </h3>
         </div>
         <div className="slds-card__body slds-card__body_inner">
           <ul
