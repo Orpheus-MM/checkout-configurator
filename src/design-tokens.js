@@ -16,9 +16,9 @@ export const tokens = {
   // Colors - Update these from Figma designs
   colors: {
     // Primary brand colors
-    primary: '#0176D3',           // SLDS Brand Blue - Update from Figma
-    primaryHover: '#014486',      // Darker blue on hover
-    primaryActive: '#032D60',     // Darkest blue on active
+    primary: '#FF6B35',           // DEMO: Orange - Replace with Figma color
+    primaryHover: '#E55A2B',      // Darker orange on hover
+    primaryActive: '#CC4A1F',     // Darkest orange on active
 
     // Secondary colors
     secondary: '#706E6B',         // SLDS Neutral - Update from Figma
@@ -74,11 +74,11 @@ export const tokens = {
     xxxSmall: '0.125rem',         // 2px
     xxSmall: '0.25rem',           // 4px
     xSmall: '0.5rem',             // 8px
-    small: '0.75rem',             // 12px
-    medium: '1rem',               // 16px
-    large: '1.5rem',              // 24px
-    xLarge: '2rem',               // 32px
-    xxLarge: '3rem',              // 48px
+    small: '1rem',                // 16px - DEMO: Increased padding
+    medium: '1.25rem',            // 20px - DEMO: Increased
+    large: '2rem',                // 32px - DEMO: Increased
+    xLarge: '2.5rem',             // 40px - DEMO: Increased
+    xxLarge: '3.5rem',            // 56px - DEMO: Increased
   },
 
   // Typography - Update these from Figma designs
@@ -123,8 +123,8 @@ export const tokens = {
   borderRadius: {
     none: '0',
     small: '0.125rem',            // 2px
-    medium: '0.25rem',            // 4px (SLDS default)
-    large: '0.5rem',              // 8px
+    medium: '0.75rem',            // 12px - DEMO: More rounded
+    large: '1rem',                // 16px - DEMO: More rounded
     full: '9999px',               // Pill shape
   },
 
